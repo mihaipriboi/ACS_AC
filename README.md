@@ -32,6 +32,9 @@ ACS_AC/
 │   └── ex2-alu-ops/        # SBB1, logic and shift operations with flags
 ├── lab07/                  # Lab 7 - Simulation and synthesis
 │   └── ex1-syntax-errors/  # Fix the syntax errors in a given module
+├── lab08/                  # Lab 8 - Design and verification
+│   ├── ex1-cd-register/    # Register of the didactic computer
+│   └── ex2-cd-regs-bank/   # Bank of the 8 general registers
 ├── materials/              # Course materials downloaded from Moodle
 │   ├── labs/               # Lab handouts (lab00 ... lab11)
 │   ├── lecture-notes/      # Lecture notes (ac01 ... ac09)
@@ -53,6 +56,7 @@ ACS_AC/
 | 05 | Sequential Verilog - Mealy and Moore FSMs, registers, RAM | [`lab05/`](lab05/) |
 | 06 | Arithmetic logic unit - 16-bit ALU, condition flags (C, S, Z, P, O), shifts | [`lab06/`](lab06/) |
 | 07 | Simulation and synthesis - testbenches, waveforms, FPGA architecture | [`lab07/`](lab07/) |
+| 08 | Design and verification - RTL from a specification, random stimuli, didactic computer registers | [`lab08/`](lab08/) |
 
 See [`materials/README.md`](materials/README.md) for the full list of lab handouts and lecture notes.
 
