@@ -31,10 +31,14 @@ ACS_AC/
 │   ├── ex1-alu-adc/        # ADC operation with condition flags
 │   └── ex2-alu-ops/        # SBB1, logic and shift operations with flags
 ├── lab07/                  # Lab 7 - Simulation and synthesis
-│   └── ex1-syntax-errors/  # Fix the syntax errors in a given module
+│   ├── ex1-syntax-errors/  # Fix the syntax errors in a given module
+│   ├── ex3-vcd-testbench/  # Testbench that dumps a given VCD file
+│   └── ex4-self-checking-testbench/ # Testbench that catches buggy variants
 ├── lab08/                  # Lab 8 - Design and verification
 │   ├── ex1-cd-register/    # Register of the didactic computer
-│   └── ex2-cd-regs-bank/   # Bank of the 8 general registers
+│   ├── ex2-cd-regs-bank/   # Bank of the 8 general registers
+│   ├── ex3-cd-fetch/       # Fetch stage of the control unit
+│   └── ex4-cd-fetch-decode/ # Fetch and decode with shuffled instruction bits
 ├── materials/              # Course materials downloaded from Moodle
 │   ├── labs/               # Lab handouts (lab00 ... lab11)
 │   ├── lecture-notes/      # Lecture notes (ac01 ... ac09)

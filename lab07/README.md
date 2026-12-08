@@ -9,6 +9,8 @@ Simulating Verilog designs with testbenches, and synthesizing them for an FPGA.
 | # | Exercise | Description | Files |
 |---|----------|-------------|-------|
 | 1 | [Syntax errors](ex1-syntax-errors/) | Fix the syntax errors in a per-student module (here: an FSM that reads a ROM and computes the sum and maximum) | `sintaxa.v` |
+| 3 | [VCD testbench](ex3-vcd-testbench/) | Write a testbench for a given module (here: an 8-bit adder/subtractor) that applies a stimulus sequence and dumps the requested `waves.vcd` | `vcd_tb.v` |
+| 4 | [Self-checking testbench](ex4-self-checking-testbench/) | Write a testbench that prints PASS for a correct module (here: a 6-bit adder/subtractor) and FAIL for buggy variants | `testbench.v` |
 
 ## Key concepts
 

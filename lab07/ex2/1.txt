@@ -1,0 +1,78 @@
+# Găsește erorile de sintaxă și eroarea de logică
+Designul de mai jos (mai multe module) conține 3 erori de sintaxă (nu compilează) și, după ce le corectați, mai multe erori de logică: nu respectă descrierea. Copiați-l în `logica.v`, corectați erorile de sintaxă, apoi găsiți și corectați erorile de logică.
+
+**Descriere (comportamentul corect):** Automat care citește o memorie ROM și calculează suma și maximul: ROM-ul (submodul) are 8 locații (adresele 0..7) de 5 biți, cu conținutul: [0]=24, [1]=13, [2]=19, [3]=12, [4]=30, [5]=28, [6]=2, [7]=16. În IDLE, la `start` = 1 automatul inițializează adresa, suma și maximul cu 0 și trece în READ. În READ, câte o adresă pe ciclu (de la 0 la 7), adaugă valoarea citită la `sum` (8 biți) și actualizează `mx` (5 biți) cu cea mai mare valoare citită până atunci; după adresa 7 trece în FIN. În FIN (un ciclu) `done` = 1, iar `sum` și `mx` conțin rezultatele; apoi revine în IDLE. Reset sincron. Registrele se actualizează pe frontul crescător al lui `clk`; `rst` = 1 este reset sincron (are prioritate).
+**Porturi:** `clk` (1 bit), `rst` (1 bit), `start` (1 bit) -> `sum` [7:0], `mx` [4:0], `done` (1 bit)
+
+```verilog
+module modul18_rom(
+    input [2:0] addr,
+    output reg [4:0] data
+);
+
+    always @(*) begin
+        case (addr)
+            3'd0: data = 5'd24;
+            3'd1: data = 5'd13;
+            3'd2: data = 5'd19;
+            3'd3: data = 5'd12;
+            3'd4: data = 5'd30;
+            3'd5: data = 5'd28;
+            3'd6: data = 5'd2;
+            3'd7: data = 5'd16;
+            default: data = 5'd0;
+        endcase
+    end
+endmodule
+
+module modul18(
+    input clk,
+    input rst,
+    input start,
+    output [7:0] sum,
+    output [4:0] mx,
+    output done
+);
+    parameter IDLE = 2'd0, READ = 2'd1, FIN = 2'd2;
+    reg [1:0] state;
+    reg [2:0] addr;
+    reg [7:0] acc;
+    reg [4:0] best;
+    wire [4:0] data;
+    modul18_rom rom(.addr(addr), .data(data));
+    always @(posedge clk) begin
+        if (rst) begin
+            state <= IDLE; addr <= 0; acc <= 0; best <= 0;
+        end else begin
+            case (state)
+                IDLE: if (start) begin
+                    addr <= 0;
+                    acc <= 0; best <= best; state <= READ;
+                READ: begin
+                    acc <= acc + data;
+                    if (data > best) best <= data;
+                    if (addr == 3'd8) state <= FIN;
+                    else addr <= addr + 1;
+                end
+                FIN: state <= IDLE;
+                deafault: state <= IDLE;
+            endcase
+        end
+    end
+    assign sum = acc;
+    assign mx = best;
+    assign done = (state == READ);
+endmodule
+```
+
+**Hint-uri**
+- „Run” compilează `logica.v` și afișează mesajele `iverilog` (cu numărul liniei); o eroare poate muta mesajul pe linia următoare.
+- După ce fișierul compilează, „Run” simulează modulul pe câteva valori și desenează forma de undă în text: comparați ce vedeți cu ce spune descrierea.
+- Calculați de mână rezultatul pentru câteva intrări simple (0, valori mici, valoarea maximă).
+- Modulul principal este `modul18`; păstrați numele modulelor și porturile (nume și dimensiuni).
+- Erorile de logică sunt de tipul: constantă sau limită greșită (off-by-one), operator greșit, condiție inversată, valoare de reset greșită, ieșire legată de alt semnal; pot fi în orice modul.
+
+Editați `logica.v`. Apăsați „Run” pentru a simula și „Evaluate” pentru a fi notat.
+
+----------------------------------------
+Fișierul logica.v nu conține încă niciun modul: copiați în el codul din enunț și corectați-l.

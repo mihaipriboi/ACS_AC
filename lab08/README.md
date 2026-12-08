@@ -11,6 +11,8 @@ Writing RTL from a specification, and checking it against that specification wit
 |---|----------|-------------|-------|
 | 1 | [CD register](ex1-cd-register/) | Parameterized register of the didactic computer, with a synchronous reset, write enable, and an output enable for the bus | `register.v`, `register_test.v` |
 | 2 | [CD register bank](ex2-cd-regs-bank/) | Bank of the 8 general registers of the didactic computer (RA ... BB), with a read port gated by `oe` and an asynchronous display port | `registers.v`, `registers_test.v` |
+| 3 | [CD fetch](ex3-cd-fetch/) | Fetch stage of the control unit: an FSM that moves CP into AM, reads the memory and loads the word into RI | `uc.v` |
+| 4 | [CD fetch and decode](ex4-cd-fetch-decode/) | Fetch, then decode the `opc`, `d`, `mod`, `rg`, `rm` fields from an instruction register with shuffled bits | `control_unit.v` |
 
 ## Key concepts
 
